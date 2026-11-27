@@ -1,23 +1,32 @@
-`include "agent_i2c.sv"
 
-class environment extends uvm_env;  
+`include "agent_regmap.sv"
+
+class environment extends uvm_env;
+
   `uvm_component_utils(environment)
-  
-  i2c_agent i2c_agt;
-  //other agents
 
   virtual dut_if dut_vif;
-  
+
+  regmap_agent regmap_agt;
+
   function new(string name, uvm_component parent);
-    super.new(name,parent);
+    super.new(name, parent);
   endfunction
-	
+
   function void build_phase(uvm_phase phase);
-    i2c_agt = i2c_agent::type_id::create("i2c_agt", this);
-	//create other agents?
+    super.build_phase(phase);
+
+    if (!uvm_config_db#(virtual dut_if)::get(
+        this, "", "vif", dut_vif))
+      `uvm_fatal("NOVIF", "Virtual interface not found")
+
+    regmap_agt = regmap_agent::type_id::create(
+        "regmap_agt", this);
+
   endfunction
 
   function void connect_phase(uvm_phase phase);
-    //interface from database  
+    super.connect_phase(phase);
   endfunction
+
 endclass : environment

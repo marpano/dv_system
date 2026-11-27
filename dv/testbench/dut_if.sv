@@ -2,24 +2,28 @@
 `define _DUT_IF
 
 interface dut_if();
-  logic clk;		//chip clock
-  logic reset_n;	//chip reset
-  
-  //other signals
-  
-  tri1 sclk;
-  tri1 sdata;   //be aware with inout signals. It is an opendrain that must be driven by someone continiuously
-  
-  //internal variables to manage inout signals
-  logic sda_drive;			//I2C interface. data
-  logic scl_drive;			//I2C interface. clock
-      
-  logic sda_val;
-  logic scl_val;
-  
-  //glue logic
-  assign sdata = sda_drive ? sda_val : 'z;
-  assign sclk = scl_drive ? scl_val : 'z;
+
+  // Clock and reset
+  logic clk;
+  logic reset_n;
+
+  // Register access signals
+  logic req;
+  logic wr_en;
+  logic [7:0] addr;
+  logic [7:0] wr_data;
+  logic [7:0] rd_data;
+
+  // ADC input data
+  logic signed [7:0] I_adc_data;
+
+  // Register outputs
+  logic signed [7:0] O_coef0;
+  logic signed [7:0] O_coef1;
+  logic signed [7:0] O_coef2;
+  logic signed [7:0] O_coef_div;
+  logic [1:0] O_decimation_ratio;
+  logic O_conv_en;
 
 endinterface
 

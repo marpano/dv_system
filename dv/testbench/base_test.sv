@@ -1,3 +1,4 @@
+
 `include "environment.sv"
 
 class base_test extends uvm_test;
@@ -11,7 +12,8 @@ class base_test extends uvm_test;
   endfunction
   
   function void build_phase(uvm_phase phase);
-    //create environment
+    super.build_phase(phase);
+    env = environment::type_id::create("env", this);
   endfunction
   
   task wait_reset();
