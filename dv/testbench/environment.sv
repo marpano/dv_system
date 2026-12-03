@@ -1,5 +1,6 @@
 
 `include "agent_regmap.sv"
+`include "scoreboard_regmap.sv"
 
 class environment extends uvm_env;
 
@@ -8,6 +9,7 @@ class environment extends uvm_env;
   virtual dut_if dut_vif;
 
   regmap_agent regmap_agt;
+  regmap_scoreboard regmap_sb;
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -23,10 +25,17 @@ class environment extends uvm_env;
     regmap_agt = regmap_agent::type_id::create(
         "regmap_agt", this);
 
+    regmap_sb = regmap_scoreboard::type_id::create(
+        "regmap_sb", this);
+
   endfunction
 
   function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
+
+    regmap_agt.ap.connect(regmap_sb.analysis_export);
+
   endfunction
 
 endclass : environment
+
