@@ -45,6 +45,24 @@ class test_dummy extends base_test;
     else
       `uvm_info("TEST", "Register access successful", UVM_LOW)
 
+    // Read CONTROL
+    seq.wr_en   = 1'b0;
+    seq.addr    = 8'h06;
+    seq.wr_data = 8'h00;
+    seq.start(env.regmap_agt.sqr);
+
+    // Read CHIP_ID
+    seq.wr_en   = 1'b0;
+    seq.addr    = 8'h05;
+    seq.wr_data = 8'h00;
+    seq.start(env.regmap_agt.sqr);
+
+    // Read CIC_COEF
+    seq.wr_en   = 1'b0;
+    seq.addr    = 8'h04;
+    seq.wr_data = 8'h00;
+    seq.start(env.regmap_agt.sqr);
+
     #100us;
 
     phase.drop_objection(this);

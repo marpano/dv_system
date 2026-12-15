@@ -5,11 +5,14 @@ import uvm_pkg::*;
 
 `include "dut_if.sv"
 `include "lib_test.sv"
+`include "checkers_regmap.sv"
 
 module top;
 
   // Interface instantiation
   dut_if dut_if();
+
+checkers_regmap regmap_chk(dut_if);
 
   // DUT instantiation
   reg_block dut(

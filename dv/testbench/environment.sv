@@ -1,6 +1,7 @@
 
 `include "agent_regmap.sv"
 `include "scoreboard_regmap.sv"
+`include "coverage_regmap.sv"
 
 class environment extends uvm_env;
 
@@ -10,6 +11,7 @@ class environment extends uvm_env;
 
   regmap_agent regmap_agt;
   regmap_scoreboard regmap_sb;
+  regmap_coverage regmap_cov;
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -28,12 +30,16 @@ class environment extends uvm_env;
     regmap_sb = regmap_scoreboard::type_id::create(
         "regmap_sb", this);
 
+    regmap_cov = regmap_coverage::type_id::create(
+      "regmap_cov", this);
+
   endfunction
 
   function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
 
     regmap_agt.ap.connect(regmap_sb.analysis_export);
+    regmap_agt.ap.connect(regmap_cov.analysis_export);
 
   endfunction
 
