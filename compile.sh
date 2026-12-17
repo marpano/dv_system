@@ -108,8 +108,8 @@ while getopts dcrs:h option; do
         c) # coverage
             [ $debug -eq 1 ] && echo "option c"
             coverage=1
-            command+=" -coverage all -cov_cgsample -covoverwrite "
-            ommand_regr_ini+=" -coverage all -cov_cgsample -covoverwrite "
+            command+=" -covoverwrite "
+            command_regr_ini+=" -covoverwrite "
             ;;
         r) # regression
             #compile only (for regressions)
